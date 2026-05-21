@@ -1,5 +1,8 @@
-﻿namespace Dsw2026Ej11.Collections;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Dsw2026Ej11.Domain;
 
+namespace Dsw2026Ej11.Collections;
 /*
  * Para cada punto crear un método que permita:
  * 1. Obtener el primer libro (GetPrimero)
@@ -16,4 +19,67 @@
  */
 public class CasoLinq
 {
+    private List<Libro> libros;
+
+    public CasoLinq()
+    {
+        libros = new List<Libro>();
+    }
+
+    public void AgregarLibro(Libro libro)
+    {
+        libros.Add(libro);
+    }
+
+    public Libro? GetPrimero()
+    {
+        return libros.FirstOrDefault();
+    }
+
+    public Libro? GetUltimo()
+    {
+        return libros.LastOrDefault();
+    }
+
+    public decimal GetTotalPrecios()
+    {
+        return libros.Sum(l => l.Precio);
+    }
+
+    public decimal GetPromedioPrecios()
+    {
+        return libros.Any() ? libros.Average(l => l.Precio) : 0m;
+    }
+
+    public List<Libro> GetListById()
+    {
+        return libros.Where(l => l.Id > 15).ToList();
+    }
+
+    public List<string> GetLibros()
+    {
+        return libros.Select(l => $"{l.Titulo} - {l.Precio:C}").ToList();
+    }
+
+    public Libro? GetMayorPrecio()
+    {
+        return libros.OrderByDescending(l => l.Precio).FirstOrDefault();
+    }
+
+    public Libro? GetMenorPrecio()
+    {
+        return libros.OrderBy(l => l.Precio).FirstOrDefault();
+    }
+
+    public List<Libro> GetMayorPromedio()
+    {
+        if (!libros.Any()) return new List<Libro>();
+        decimal promedio = libros.Average(l => l.Precio);
+        return libros.Where(l => l.Precio > promedio).ToList();
+    }
+
+    public List<Libro> GetOrdenadosPorTituloDesc()
+    {
+        return libros.OrderByDescending(l => l.Titulo).ToList();
+    }
 }
